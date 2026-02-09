@@ -1,0 +1,272 @@
+:root {
+  --bg-deep: #05010a;
+  --bg-card: #1a0b2e;
+  --primary-purple: #9d50bb;
+  --accent-purple: #e082ff;
+  --hp-green: #4caf50;
+  --shield-blue: #00bcd4;
+  --energy-yellow: #ffeb3b;
+  --text-color: #f0f0f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  background: radial-gradient(circle at center, #1a0b2e 0%, #05010a 100%);
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* --- NAVEGACIÓN --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 10%;
+  background: rgba(5, 1, 10, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--primary-purple);
+}
+
+.logo {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.8rem;
+  color: var(--accent-purple);
+  text-shadow: 0 0 10px var(--primary-purple);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--accent-purple);
+  text-shadow: 0 0 8px var(--accent-purple);
+}
+
+/* --- HERO SECTION MODIFICADA --- */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 10%;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  gap: 40px;
+}
+
+.hero-content {
+  flex: 1;
+  text-align: left; /* Alineado a la izquierda para el texto */
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 480px; /* Tamaño ideal para el avatar */
+  filter: drop-shadow(0 0 20px var(--primary-purple));
+  animation: float 3s ease-in-out infinite; /* El efecto flotante que te dije */
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+h1 {
+  font-family: "Press Start 2P", cursive;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: var(--accent-purple);
+  text-shadow: 0 0 15px var(--primary-purple);
+}
+
+.description {
+  max-width: 600px;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #ccc;
+}
+
+/* --- BARRAS DE ESTADO (Alineadas a la izquierda) --- */
+.player-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Cambio aquí: alineado al texto */
+  gap: 15px;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.stat-row span {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.55rem;
+  width: 130px;
+}
+
+.bar-container {
+  flex-grow: 1;
+  height: 14px;
+  background: #222;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+}
+.hp {
+  background: var(--hp-green);
+  box-shadow: 0 0 10px var(--hp-green);
+}
+.shield {
+  background: var(--shield-blue);
+  box-shadow: 0 0 10px var(--shield-blue);
+}
+.energy {
+  background: var(--energy-yellow);
+  box-shadow: 0 0 10px var(--energy-yellow);
+}
+
+/* --- INVENTARIO / SKILLS --- */
+.inventory-section {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+h2 {
+  font-family: "Press Start 2P", cursive;
+  margin-bottom: 3rem;
+  color: var(--accent-purple);
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.inventory-item {
+  background: var(--bg-card);
+  border: 2px solid var(--primary-purple);
+  border-radius: 15px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  justify-content: center;
+}
+
+.inventory-item:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 20px rgba(224, 130, 255, 0.4);
+}
+
+.icon-wrapper img {
+  width: 70px;
+  height: 64px;
+  margin-bottom: 0px;
+  object-fit: contain;
+}
+
+/* --- BOTÓN ESTILO GAMER --- */
+.btn-primary {
+  background: var(--primary-purple);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.7rem;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #6a3085;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: var(--accent-purple);
+  box-shadow: 0 5px 0 #9d50bb;
+}
+
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0;
+}
+
+/* --- RESPONSIVE ACTUALIZADO --- */
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column-reverse; /* El avatar arriba y texto abajo en móviles */
+    text-align: center;
+  }
+  .hero-content {
+    text-align: center;
+  }
+  .player-stats {
+    align-items: center;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  nav ul {
+    display: none;
+  }
+  .inventory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
